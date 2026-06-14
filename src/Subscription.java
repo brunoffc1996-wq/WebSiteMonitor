@@ -1,57 +1,22 @@
-public class Subscription
+public class Subscription {
 
-{
+    private String websiteUrl;
+    private boolean active;
 
-        private int subscriptionId;
-        private String websiteUrl;
-        private boolean active;
-
-    public int getSubscriptionId()
-    {
-        return subscriptionId;
-    }
-
-    public void setSubscriptionId(int subscriptionId)
-    {
-        this.subscriptionId = subscriptionId;
-    }
-
-    public String getWebsiteUrl()
-    {
-        return websiteUrl;
-    }
-
-    public void setWebsiteUrl(String websiteUrl)
-    {
+    public Subscription(String websiteUrl, boolean active) {
         this.websiteUrl = websiteUrl;
-    }
-
-    public void setActive(boolean active)
-    {
         this.active = active;
     }
 
-    public Subscription(int subscriptionId, String websiteUrl, boolean active)
-        {
+    public String getWebsiteUrl() {
+        return websiteUrl;
+    }
 
-            this.subscriptionId = subscriptionId;
-            this.websiteUrl = websiteUrl;
-            this.active = active;
-        }
+    public boolean isActive() {
+        return active;
+    }
 
-        public void updateUrl(String newUrl)
-        {
-            this.websiteUrl = newUrl;
-        }
-
-        public void deactivate()
-        {
-            active = false;
-        }
-
-        public boolean isActive()
-        {
-            return active;
-        }
-
+    public void deactivate() {
+        active = false;
+    }
 }

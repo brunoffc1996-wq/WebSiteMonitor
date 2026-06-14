@@ -1,26 +1,21 @@
-public class NotificationPreference
-{
+public class NotificationPreference {
 
     private String frequency;
     private String channel;
 
-    public void setFrequency(String frequency)
-    {
+    public void setFrequency(String frequency) {
         this.frequency = frequency;
     }
 
-    public String getFrequency()
-    {
+    public String getFrequency() {
         return frequency;
     }
 
-    public void setChannel(String channel)
-    {
+    public void setChannel(String channel) {
         this.channel = channel;
     }
 
-    public String getChannel()
-    {
+    public String getChannel() {
         return channel;
     }
 }

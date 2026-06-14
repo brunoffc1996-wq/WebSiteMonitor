@@ -1,35 +1,82 @@
 public class Main {
 
     public static void main(String[] args) {
-        // here I am creating the Notification Preference
-        NotificationPreference preference = new NotificationPreference();
 
-        preference.setFrequency("Daily");
-        preference.setChannel("Email");
-
-        // / here I am creating the user
-        User user = new User();
-
-        Subscription subscription = user.register("https://frankfurt-university.com", preference);
-
-        // here I am creating the  website monitor
         WebsiteMonitor monitor = new WebsiteMonitor();
 
-        // noow we neeed to simulate a website update
-        boolean updated = monitor.detectUpdate("old Content", "new Content");
+        NotificationPreference email = new NotificationPreference();
+        email.setChannel("Email");
+        email.setFrequency("Daily");
 
-        // here we a send a notification if a update happended
-        if(updated) {
+        NotificationPreference sms = new NotificationPreference();
+        sms.setChannel("SMS");
+        sms.setFrequency("Immediate");
 
-            Notification notification = new Notification();
+        User bruno = new User("1", "Bruno", "bruno@gmail.com", email);
+        User lais = new User("2", "Lais", "lais@gmail.com", sms);
 
-            notification.createMessage("https://frankfurt-university.com");
+        bruno.subscribe("https://learninghowtococde.com");
+        bruno.subscribe("https://sge.de.com");
+        bruno.subscribe("https://sportclubrecife.com.br");
+        bruno.subscribe("https://frankfurtuas.com");
 
-            NotificationSender sender = new NotificationSender();
+        lais.subscribe("https://learninghowtococde.com");
+        lais.subscribe("https://frankfurtuas.de");
+        lais.subscribe("https://sportclubrecife.com.br");
 
-            sender.send(user, notification, preference.getChannel());
+        monitor.addObserver(bruno);
+        monitor.addObserver(lais);
 
-            System.out.println(notification.getMessage());
-        }
+        monitor.addWebsite(
+                "https://learninghowtococde.com",
+                "<html><body>Hello</body></html>");
+
+        monitor.addWebsite(
+                "https://sge.de.com",
+                "<html><body>News</body></html>");
+
+        monitor.addWebsite(
+                "https://sportclubrecife.com.br",
+                "<html><body>Price: 10</body></html>");
+
+        monitor.addWebsite(
+                "https://frankfurtuas.de",
+                "<html><body>Status OK</body></html>");
+
+        monitor.addWebsite(
+                "https://frankfurtuas.com",
+                "<html><body>Prüfungswoche</body></html>"
+        );
+
+
+
+        // STRATEGY 1
+        System.out.println("\n=== HTML CONTENT STRATEGY ===");
+
+        monitor.setStrategy(new HtmlContentStrategy());
+
+        monitor.checkWebsite(
+                "https://learninghowtococde.com",
+                "<html><body>Hello Updated</body></html>"
+        );
+
+
+        System.out.println("\n=== CONTENT SIZE STRATEGY ===");
+
+        monitor.setStrategy(new ContentSizeStrategy());
+
+        monitor.checkWebsite(
+                "https://sge.de.com",
+                "<html><body>Breaking News Today!!!</body></html>"
+        );
+
+        System.out.println("\n=== TEXT CONTENT STRATEGY ===");
+
+        monitor.setStrategy(new TextContentStrategy());
+
+        monitor.checkWebsite(
+                "https://sportclubrecife.com.br",
+                "<div>Price: 20</div>"
+        );
     }
 }
